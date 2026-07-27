@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#8eddd1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>찰칵! 컬러래빗</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="rabbit.css" />
+</head>
+<body>
+  <main id="game" class="game" aria-label="찰칵 컬러래빗 게임">
+    <div class="portrait-warning"><span>↻</span><b>휴대폰을 가로로 돌려주세요</b></div>
+
+    <header class="hud">
+      <div class="brand"><span class="camera">📸</span><span>찰칵!<b>컬러래빗</b></span></div>
+      <div class="stat"><small>점수</small><strong id="score">0</strong></div>
+      <div class="stat"><small>콤보</small><strong id="combo">0</strong></div>
+      <div class="stat"><small>최고</small><strong id="best">0</strong></div>
+      <div class="user-chip"><span id="userName">손님</span><button id="logoutBtn" type="button">로그아웃</button></div>
+      <button id="pauseBtn" class="icon-btn" aria-label="일시정지">Ⅱ</button>
+    </header>
+
+    <section class="playfield" id="playfield">
+      <article class="target-card panel">
+        <span class="ribbon">목표 색</span>
+        <div id="targetSwatch" class="target-swatch"><span id="targetSymbol">★</span></div>
+        <strong id="targetName">노란색</strong>
+      </article>
+
+      <section class="rabbit-zone" aria-label="토끼 캐릭터">
+        <div id="message" class="instruction">색이 같을 때 터치!</div>
+        <div id="rabbit" class="rabbit rabbit-photo" role="img" aria-label="복슬복슬한 흰 토끼 캐릭터">
+          <img src="assets/rabbit-character.png" alt="귀 두 개와 팔 두 개, 발 두 개가 있는 흰 토끼" draggable="false" />
+        </div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </section>
+
+      <section class="button-zone">
+        <div class="sparkles" id="sparkles">✦　★　✦</div>
+        <div class="button-machine">
+          <button id="colorButton" class="color-button" aria-label="색깔 버튼"><span id="buttonSymbol">★</span></button>
+        </div>
+        <small>화면을 터치하세요!</small>
+      </section>
+    </section>
+
+    <footer class="footer-hud">
+      <div id="hearts" class="hearts" aria-label="남은 목숨">♥ ♥ ♥</div>
+      <div class="timer-wrap"><span>남은 시간</span><strong id="timer">60</strong></div>
+    </footer>
+
+    <section id="loginScreen" class="overlay show">
+      <form id="loginForm" class="modal login-modal">
+        <div class="login-mascot"><img src="assets/rabbit-character.png" alt="흰 토끼" /></div>
+        <h2>컬러래빗 로그인</h2>
+        <p>게임에서 사용할 이름으로 로그인하세요.</p>
+        <label>닉네임<input id="nicknameInput" type="text" minlength="2" maxlength="10" autocomplete="username" placeholder="닉네임을 입력하세요" required /></label>
+        <label>비밀번호<input id="passwordInput" type="password" minlength="4" maxlength="20" autocomplete="current-password" placeholder="4자 이상 입력하세요" required /></label>
+        <label class="remember-row"><input id="rememberInput" type="checkbox" checked /> 닉네임 기억하기</label>
+        <p id="loginError" class="login-error" aria-live="polite"></p>
+        <button class="main-btn" type="submit">로그인</button>
+        <small>비밀번호는 저장되지 않습니다.</small>
+      </form>
+    </section>
+
+    <section id="startScreen" class="overlay">
+      <div class="modal start-modal">
+        <div class="mini-rabbit" aria-hidden="true"><span>🐰</span></div>
+        <h1>찰칵! <span>컬러래빗</span></h1>
+        <p>목표 색과 버튼 색이 같아지는 순간<br><b>화면을 터치하세요!</b></p>
+        <button id="startBtn" class="main-btn">게임 시작</button>
+        <button id="howBtn" class="sub-btn">게임 방법</button>
+      </div>
+    </section>
+
+    <section id="howScreen" class="overlay">
+      <div class="modal how-modal">
+        <h2>게임 방법</h2>
+        <ol><li>왼쪽의 <b>목표 색</b>을 확인해요.</li><li>오른쪽 버튼이 같은 색이 되면 터치해요.</li><li>정확하게 누르고 콤보를 이어가요!</li></ol>
+        <button id="howCloseBtn" class="main-btn">알겠어요!</button>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="overlay">
+      <div class="modal"><h2>잠시 쉬는 중</h2><p>준비되면 다시 시작해요.</p><button id="resumeBtn" class="main-btn">계속하기</button></div>
+    </section>
+
+    <section id="resultScreen" class="overlay">
+      <div class="modal result-modal">
+        <div id="recordBadge" class="record-badge">최고 기록!</div>
+        <h2>게임 끝!</h2>
+        <div class="result-score"><small>최종 점수</small><strong id="finalScore">0</strong></div>
+        <div class="result-grid"><span>최고 콤보 <b id="finalCombo">0</b></span><span>정확도 <b id="accuracy">0%</b></span></div>
+        <button id="retryBtn" class="main-btn">다시 하기</button>
+        <button id="homeBtn" class="sub-btn">처음으로</button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./service-worker.js');</script>
+</body>
+</html>

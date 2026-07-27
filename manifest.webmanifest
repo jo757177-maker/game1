@@ -1,0 +1,11 @@
+{
+  "name": "찰칵! 컬러래빗",
+  "short_name": "컬러래빗",
+  "description": "목표 색과 버튼 색이 같을 때 토끼와 함께 터치하는 타이밍 게임",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#8eddd1",
+  "theme_color": "#8eddd1"
+}

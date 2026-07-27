@@ -1,0 +1,58 @@
+.rabbit{
+  width:min(22vw,300px);height:min(28vw,370px);overflow:visible;
+  filter:drop-shadow(0 12px 8px #305c6c36);transform-origin:50% 90%
+}
+.rabbit-ear,.rabbit-tail,.rabbit-body,.rabbit-foot,.rabbit-arm,.rabbit-head{
+  fill:#fffefa;stroke:#dfeaec;stroke-width:4
+}
+.rabbit-ear-inner{fill:#ff9baa}.rabbit-tail{fill:#f9ffff;stroke-width:5}
+.rabbit-cheek{fill:#ff9baa;opacity:.62}.rabbit-eye{fill:#34221d}.rabbit-eye-shine{fill:#fff}
+.rabbit-nose{fill:#ff7181}.rabbit-mouth{fill:none;stroke:#7c3e45;stroke-width:4;stroke-linecap:round}
+.rabbit-arm-right{transform-box:fill-box;transform-origin:50% 12%}
+
+/* 목표 색과 버튼 색이 같은 동안 토끼가 통통 점프한다. */
+.rabbit.match{animation:rabbitJump .54s cubic-bezier(.3,.05,.3,1) infinite alternate}
+.rabbit.match .rabbit-ears{animation:earBounce .54s ease-in-out infinite alternate;transform-origin:150px 132px}
+.rabbit.press .rabbit-arm-right{animation:rabbitReach .32s ease}
+.rabbit.success{animation:rabbitCelebrate .5s ease}
+.rabbit.fail{animation:rabbitShake .35s ease}
+@keyframes rabbitJump{to{transform:translateY(-13%) scale(1.035)}}
+@keyframes earBounce{to{transform:scaleY(.94)}}
+@keyframes rabbitReach{50%{transform:translate(38px,-17px) rotate(-48deg) scaleY(1.25)}}
+@keyframes rabbitCelebrate{40%{transform:translateY(-15%) rotate(-4deg)}70%{transform:translateY(0) rotate(4deg)}}
+@keyframes rabbitShake{25%{transform:translateX(-5%)}50%{transform:translateX(5%)}75%{transform:translateX(-3%)}}
+
+/* 제공된 3D 토끼 PNG를 실제 게임 캐릭터로 사용한다. */
+.rabbit-photo{display:flex;align-items:flex-end;justify-content:center;width:min(25vw,340px);height:min(31vw,410px);overflow:visible;background:none}
+.rabbit-photo img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 14px 9px #315f6b3d)}
+.rabbit-photo.match{animation:rabbitJump .54s cubic-bezier(.28,.04,.28,1) infinite alternate}
+.rabbit-photo.press{animation:photoPress .32s ease}
+.rabbit-photo.success{animation:rabbitCelebrate .5s ease}
+.rabbit-photo.fail{animation:rabbitShake .35s ease}
+@keyframes photoPress{50%{transform:translate(11%,-2%) rotate(4deg) scale(1.04)}}
+
+/* 로그인 화면 */
+.login-modal{width:min(90vw,520px);max-height:96vh;padding:clamp(14px,2.5vh,26px);display:flex;flex-direction:column;align-items:stretch;gap:clamp(5px,1vh,10px);overflow:auto}
+.login-mascot{width:clamp(58px,8vh,82px);height:clamp(58px,8vh,82px);margin:0 auto;border-radius:50%;background:#e7faf5;border:4px solid white;overflow:hidden;box-shadow:0 6px 14px #315f6b2d}
+.login-mascot img{width:100%;height:100%;object-fit:contain;transform:scale(1.18);transform-origin:50% 35%}
+.login-modal h2{margin:0;font-size:clamp(23px,3vw,36px)}
+.login-modal>p{margin:0;font-size:clamp(12px,1.3vw,16px)}
+.login-modal label:not(.remember-row){display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center;text-align:left;font-weight:900;font-size:clamp(13px,1.3vw,17px)}
+.login-modal input[type="text"],.login-modal input[type="password"]{width:100%;border:3px solid #c9e9e3;border-radius:1rem;padding:.65em .9em;font:700 clamp(13px,1.3vw,17px) inherit;color:var(--navy);background:white;outline:none;user-select:text}
+.login-modal input:focus{border-color:#ff7084;box-shadow:0 0 0 3px #ff708426}
+.remember-row{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;cursor:pointer}
+.remember-row input{width:18px;height:18px;accent-color:#ff7084}
+.login-error{min-height:1.2em;color:#db3554!important;font-weight:900}
+.login-modal .main-btn{margin-top:0}
+.login-modal>small{color:#68758b}
+.user-chip{min-width:9%;padding:.45em .7em;background:#fff9e9eF;border:4px solid white;border-radius:1.4rem;text-align:center;box-shadow:var(--shadow)}
+.user-chip span{display:block;max-width:9vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900;font-size:clamp(12px,1.2vw,17px)}
+.user-chip button{border:0;background:none;color:#718097;font-size:clamp(9px,.9vw,12px);cursor:pointer;padding:2px}
+@media(max-height:500px){.login-modal{width:min(88vw,650px);display:grid;grid-template-columns:90px 1fr;column-gap:15px}.login-mascot{grid-row:1/5;align-self:center}.login-modal h2,.login-modal>p,.login-modal>label,.login-error,.login-modal>.main-btn,.login-modal>small{grid-column:2}.login-modal h2{font-size:24px}.login-modal .main-btn{padding:.55em}}
+
+/* 시작 화면의 아이콘과 제목이 겹치지 않도록 독립 영역을 준다. */
+.start-modal{display:flex;flex-direction:column;align-items:center}
+.start-modal .mini-rabbit{display:grid;place-items:center;width:clamp(62px,8vw,98px);height:clamp(62px,8vw,98px);margin:0 auto clamp(8px,1.5vh,16px);line-height:1;background:#e7faf5;border:4px solid #fff;border-radius:50%;box-shadow:0 7px 15px #315f6b2d;flex:none}
+.start-modal .mini-rabbit span{display:block;font-size:clamp(39px,5.2vw,67px);line-height:1;transform:translateY(2px)}
+.start-modal h1{width:100%;margin:0 0 .2em;line-height:1.08}
+.start-modal p,.start-modal button{width:100%}
